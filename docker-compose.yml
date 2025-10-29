@@ -5,10 +5,10 @@ services:
       POSTGRES_USER: nimcuser
       POSTGRES_PASSWORD: mypassword
       POSTGRES_DB: nimcdb
-    volume:
+    volumes:
       - ./database/db-init.sql:/docker.entrypoint-initdb.d/init.sql
     ports:
-      - "5432:5432"
+      - "3601:5432"
 
   # backend section
   backend:
@@ -19,7 +19,7 @@ services:
       POSTGRES_DB: nimcdb
       POSTGRES_HOST: db
     ports:
-      - "5000:5000"
+      - "5001:5001"
     depends_on:
       - db
 
@@ -27,9 +27,9 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - "5001:5001"
+      - "5000:5000"
     environment:
-      REACT_APP_API_URL: http://backend:5000
+      REACT_APP_API_URL: http://backend:5001
     depends_on:
       - backend
 
